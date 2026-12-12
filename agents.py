@@ -1,8 +1,7 @@
 import os, re, sys, time, requests
 
 KEY = os.environ["GEMINI_API_KEY"]
-MODEL = "gemini-2.5-flash"  # falls Fehler: aktuellen Namen in Google AI Studio nachsehen
-URL = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
+MODELLE = ["gemini-3.5-flash-lite", "gemini-3-flash-preview", "gemini-2.5-flash-lite"]
 
 
 def ask(rolle, prompt, max_tokens):
@@ -11,15 +10,22 @@ def ask(rolle, prompt, max_tokens):
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"maxOutputTokens": max_tokens},
     }
-    for _ in range(4):
-        r = requests.post(URL, headers={"x-goog-api-key": KEY}, json=body, timeout=120)
-        if r.status_code == 429:
-            print("Gratis-Limit erreicht, warte 30 Sekunden ...")
-            time.sleep(30)
+    for modell in MODELLE:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{modell}:generateContent"
+        for _ in range(3):
+            r = requests.post(url, headers={"x-goog-api-key": KEY}, json=body, timeout=120)
+            if r.status_code == 429:
+                print(f"{modell}: Limit erreicht, warte 30 Sekunden ...")
+                time.sleep(30)
+                continue
+            break
+        if r.status_code == 404:
+            print(f"{modell}: nicht gefunden, versuche das nächste Modell")
             continue
-        r.raise_for_status()
-        return r.json()["candidates"][0]["content"]["parts"][0]["text"]
-    sys.exit("Gratis-Limit dauerhaft erreicht. Versuche es später nochmal.")
+        if r.ok:
+            return r.json()["candidates"][0]["content"]["parts"][0]["text"]
+        print(modell, "Fehler:", r.status_code, r.text[:300])
+    sys.exit("Kein Modell hat geantwortet. Siehe Meldungen oben.")
 
 
 def clean(text):
