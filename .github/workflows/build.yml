@@ -2,11 +2,38 @@ name: Website bauen
 on:
   workflow_dispatch:
     inputs:
-      aufgabe:
-        description: "Welche Website soll gebaut werden?"
+      name:
+        description: "Name des Ladens"
         required: true
+      art:
+        description: "Art des Ladens (z. B. Pizzeria)"
+        required: false
+      adresse:
+        description: "Adresse"
+        required: false
+      kontakt:
+        description: "Telefon / E-Mail"
+        required: false
+      oeffnungszeiten:
+        description: "Öffnungszeiten"
+        required: false
+      angebot:
+        description: "Speisekarte / Leistungen mit Preisen"
+        required: false
+      bewertungen:
+        description: "Echte Kundenbewertungen (leer = keine anzeigen)"
+        required: false
+      stil:
+        description: "Farben / Stilwünsche"
+        required: false
+      ordner:
+        description: "Ordnername (leer = automatisch)"
+        required: false
 permissions:
   contents: write
+concurrency:
+  group: bauen
+  cancel-in-progress: false
 jobs:
   bauen:
     runs-on: ubuntu-latest
@@ -19,12 +46,21 @@ jobs:
       - name: KI-Agenten starten
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          AUFGABE: ${{ github.event.inputs.aufgabe }}
-        run: python agents.py "$AUFGABE"
+          F_NAME: ${{ github.event.inputs.name }}
+          F_ART: ${{ github.event.inputs.art }}
+          F_ADRESSE: ${{ github.event.inputs.adresse }}
+          F_KONTAKT: ${{ github.event.inputs.kontakt }}
+          F_OEFFNUNGSZEITEN: ${{ github.event.inputs.oeffnungszeiten }}
+          F_ANGEBOT: ${{ github.event.inputs.angebot }}
+          F_BEWERTUNGEN: ${{ github.event.inputs.bewertungen }}
+          F_STIL: ${{ github.event.inputs.stil }}
+          F_ORDNER: ${{ github.event.inputs.ordner }}
+        run: python agents.py
       - name: Ergebnis speichern
         run: |
           git config user.name "noxi-bot"
           git config user.email "noxi-bot@users.noreply.github.com"
           git add sites
           git commit -m "Neue Website gebaut" || echo "Nichts zu speichern"
+          git pull --rebase
           git push
