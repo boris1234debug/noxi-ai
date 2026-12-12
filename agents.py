@@ -49,20 +49,29 @@ if "KEINE_WEBSITE" in plan:
 # Agent 2: Programmierer
 code = clean(ask(
     "Du bist Programmierer. Schreibe EINE vollständige index.html mit eingebettetem "
-    "CSS und JavaScript. Responsive, modernes Design, keine externen Dateien oder "
-    "Bibliotheken. Antworte NUR mit dem Code.",
+    "CSS und JavaScript, ohne externe Dateien oder Bibliotheken. Regeln: "
+    "Nutze nur eine Schriftfamilie (system-ui). Jede Überschrift und jeder Text steht "
+    "genau einmal, nichts darf sich überlappen. Der Startbereich ist höchstens 70vh hoch. "
+    "Alle Abschnitte enthalten echte deutsche Beispieltexte, keine Platzhalter. "
+    "Guter Kontrast, saubere Abstände, responsive für das Handy. "
+    "Antworte NUR mit dem Code.",
     f"Aufgabe: {aufgabe}\n\nPlan:\n{plan}", 8192))
 
 # Agent 3: Prüfer
 check = ask(
-    "Du bist Prüfer. Prüfe den HTML-Code auf Fehler (kaputte Tags, fehlende Teile, "
-    "Darstellung auf dem Handy). Passt alles, antworte nur mit dem Wort OK. Sonst "
-    "antworte NUR mit dem vollständigen korrigierten Code.",
+    "Du bist Prüfer. Prüfe den HTML-Code nach dieser Liste: kaputte Tags, doppelte "
+    "oder überlappende Texte, zu große leere Flächen, schlechter Kontrast, "
+    "Platzhaltertexte, fehlende Abschnitte, Darstellung auf dem Handy. Passt alles, "
+    "antworte nur mit dem Wort OK. Sonst antworte NUR mit dem vollständigen "
+    "korrigierten Code.",
     code, 8192)
 if not check.strip().upper().startswith("OK"):
     code = clean(check)
 
-name = re.sub(r"[^a-z0-9]+", "-", aufgabe.lower()).strip("-")[:30] or "seite"
+kurz = aufgabe.lower()
+for a, b in {"ä": "ae", "ö": "oe", "ü": "ue", "ß": "ss"}.items():
+    kurz = kurz.replace(a, b)
+name = re.sub(r"[^a-z0-9]+", "-", kurz).strip("-")[:30] or "seite"
 ordner = f"sites/{name}"
 os.makedirs(ordner, exist_ok=True)
 with open(f"{ordner}/index.html", "w", encoding="utf-8") as f:
