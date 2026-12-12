@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizzeria Bella Napoli - Echte neapolitanische Pizza</title>
+    <style>
+        :root {
+            --primary: #D32F2F;
+            --primary-dark: #B71C1C;
+            --bg-color: #F5F5DC;
+            --text-color: #212121;
+            --card-bg: #FFFFFF;
+            --accent: #E0A96D;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(33, 33, 33, 0.95);
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800"><rect fill="%23222" width="1200" height="800"/><text fill="%23D32F2F" font-size="60" x="50%" y="50%" text-anchor="middle">Leckere Pizza</text></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 1rem;
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.3s, transform 0.2s;
+            box-shadow: 0 4px 15px rgba(211, 47, 47, 0.4);
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Sections General */
+        section {
+            padding: 5rem 5% 3rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2.section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--text-color);
+            position: relative;
+        }
+
+        h2.section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Menu Section */
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: none;
+            border: 2px solid var(--primary);
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            color: var(--text-color);
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-category {
+            display: none;
+        }
+
+        .menu-category.active {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-item {
+            background-color: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .price {
+            color: var(--primary);
+        }
+
+        .ingredients {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .allergens {
+            font-size: 0.75rem;
+            color: #999;
+            font-style: italic;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .about-image {
+            background-color: #ddd;
+            height: 300px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #777;
+            font-weight: bold;
+            background: linear-gradient(135deg, #E0A96D, #D32F2F);
+            color: white;
+            font-size: 1.5rem;
+            text-align: center;
+            padding: 2rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Info & Hours Section */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .info-card {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .info-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .hours-list {
+            list-style: none;
+        }
+
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 200px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #555;
+            margin-top: 1rem;
+            font-weight: bold;
+        }
+
+        /* Reviews Section */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .review-card {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .review-card::before {
+            content: '“';
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 4rem;
+            color: rgba(211, 47, 47, 0.1);
+            font-family: serif;
+        }
+
+        .stars {
+            color: #FFD700;
+            margin-bottom: 0.5rem;
+        }
+
+        .author {
+            font-weight: bold;
+            margin-top: 1rem;
+            color: #555;
+            display: block;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--text-color);
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .social-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--primary);
+        }
+
+        .legal-links {
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        .legal-links a {
+            color: #aaa;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        .legal-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                width: 100%;
+                background-color: var(--text-color);
+                padding: 1.5rem;
+                text-align: center;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            }
+
+            nav ul.show {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="logo">Pizzeria Bella Napoli</div>
+        <div class="menu-toggle" id="mobile-menu">&#9776;</div>
+        <nav>
+            <ul id="nav-list">
+                <li><a href="#hero">Startseite</a></li>
+                <li><a href="#menu">Speisekarte</a></li>
+                <li><a href="#about">Über uns</a></li>
+                <li><a href="#info">Öffnungszeiten</a></li>
+                <li><a href="#reviews">Bewertungen</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero" style="margin-top: 0; padding-top: 60px;">
+        <h1>Echte neapolitanische Pizza</h1>
+        <p>Traditionell im Steinofen gebacken mit 72 Stunden Teigruhe und Liebe aus Neapel.</p>
+        <a href="#menu" class="btn">Jetzt bestellen & genießen</a>
+    </section>
+
+    <!-- Speisekarte -->
+    <section id="menu">
+        <h2 class="section-title">Unsere Speisekarte</h2>
+        
+        <div class="menu-tabs">
+            <button class="tab-btn active" onclick="filterMenu('pizzen')">Pizzen</button>
+            <button class="tab-btn" onclick="filterMenu('pasta')">Pasta</button>
+            <button class="tab-btn" onclick="filterMenu('getraenke')">Getränke</button>
+            <button class="tab-btn" onclick="filterMenu('desserts')">Desserts</button>
+        </div>
+
+        <!-- Pizzen -->
+        <div id="pizzen" class="menu-category active">
+            <div class="menu-item">
+                <div>
+                    <div class="menu-item-header">
+                        <span>Pizza Margherita</span>
+                        <span class="price">8,50 €</span>
+                    </div>
+                    <div class="ingredients">San-Marzano-Tomaten, Fior di Latte Mozzarella, Basilikum, natives Olivenöl extra</div>
+                </div>
+                <div class="allergens">Allergene: A, G</div>
+            </div>
+            <div class="menu-item">
+                <div>
+                    <div class="menu-item-header">
+                        <span>Pizza Salami Piccante</span>
+                        <span class="price">10,50 €</span>
+                    </div>
+                    <div class="ingredients">Tomaten, Mozzarella, scharfe kalabrische Salami, ’Nduja-Wurst</div>
+                </div>
+                <div class="allergens">Allergene: A, G</div>
+            </div>
+            <div class="menu-item">
+                <div>
+                    <div class="menu-item-header">
+                        <span>Pizza Quattro Formaggi</span>
+                        <span class="price">11,50 €</span>
+                    </div>
+                    <div class="ingredients">Mozzarella, Gorgonzola, Parmigiano Reggiano, Provola, Tomatensoße</div>
+                </div>
+                <div class="allergens">Allergene: A, G</div>
+            </div>
+            <div class="menu-item">
+                <div>
+                    <div class="menu-item-header">
+                        <span>Pizza Vegetariana</span>
+                        <span class="price">10,90 €</span>
+                    </div>
+                    <div class="ingredients">Tomaten, Mozzarella, gegrillte Zucchini, Auberginen, Paprika, frische Kirschtomaten</div>
+                </div>
+                <div class="allergens">Allergene: A, G</div>
+            </div>
+        </div>
+
+        <!-- Pasta -->
+        <div id="pasta" class="menu-category">
+            <div class="menu-item">
+                <div>
+                    <div class="menu-item-header">
+                        <span>Spaghetti Carbonara</span>
+                        <span class="price">11,00 €</span>
+                    </div>
+                    <div class="ingredients">Guanciale (Schweinebacke), frisches Eigelb, Pecorino Romano, schwarzer Pfeffer</div>
+                </div>
+                <div class="allergens">Allergene: A, C, G</div>
+            </div>
+            <div class="menu-item">
+                <div>
+                    <div class="menu-item-header">
+                        <span>Penne all'Arrabbiata</span>
+                        <span class="price">9,50 €</span>
+                    </div>
+                    <div class="ingredients">Pikante Tomatensoße, Knoblauch, frische Petersilie, Chili</div>
+                </div>
+                <div class="allergens">Allergene: A</div>
+            </div>
+        </div>
+
+        <!-- Getränke -->
+        <div id="getraenke" class="menu-category">
+            <div class="menu-item">
+                <div>
+                    <div class="menu-item-header">
+                        <span>San Pellegrino / Acqua Panna</span>
+                        <span class="price">0,75l - 5,50 €</span>
+                    </div>
+                    <div class="ingredients">Italienisches Mineralwasser (mit oder ohne Kohlensäure)</div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div>
+                    <div class="menu-item-header">
+                        <span>Birra Moretti</span>
+                        <span class="price">0,33l - 3,80 €</span>
+                    </div>
+                    <div class="ingredients">Italienisches Traditionsbier aus der Flasche</div>
+                </div>
+                <div class="allergens">Allergene: A (Gerstenmalz)</div>
+            </div>
+            <div class="menu-item">
+                <div>
+                    <div class="menu-item-header">
+                        <span>Chianti DOCG</span>
+                        <span class="price">0,2l - 6,00 €</span>
+                    </div>
+                    <div class="ingredients">Trockener Rotwein aus der Toskana</div>
+                </div>
+                <div class="allergens">Allergene: O</div>
+            </div>
+        </div>
+
+        <!-- Desserts -->
+        <div id="desserts" class="menu-category">
+            <div class="menu-item">
+                <div>
+                    <div class="menu-item-header">
+                        <span>Tiramisù Classico</span>
+                        <span class="price">6,50 €</span>
+                    </div>
+                    <div class="ingredients">Löffelbiskuits, Espresso, Mascarponecreme, Kakao</div>
+                </div>
+                <div class="allergens">Allergene: A, C, G</div>
+            </div>
+            <div class="menu-item">
+                <div>
+                    <div class="menu-item-header">
+                        <span>Panna Cotta</span>
+                        <span class="price">5,80 €</span>
+                    </div>
+                    <div class="ingredients">Gekochte Sahne mit Bourbon-Vanille und Waldbeerenspiegel</div>
+                </div>
+                <div class="allergens">Allergene: G</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Über uns -->
+    <section id="about">
+        <h2 class="section-title">Unsere Philosophie</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Echtes Handwerk & Leidenschaft</h3>
+                <p>Bei uns dreht sich alles um die perfekte Pizza. Unser Teig ruht mindestens 72 Stunden, wodurch er besonders leicht verdaulich und luftig wird. Wir verwenden ausschließlich original neapolitanischen San-Marzano-Tomaten, echten Fior di Latte und bestes Olivenöl.</p>
+                <br>
+                <p>Im glühenden Steinofen bei über 480 Grad gebacken, erhalten unsere Pizzen ihren unverwechselbaren, leicht rauchigen Geschmack und den typischen, weichen Rand (Cornicione). Schmeck den Unterschied!</p>
+            </div>
+            <div class="about-image">
+                <span>Traditioneller Steinofen & 72h Teigruhe</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Öffnungszeiten & Standort -->
+    <section id="info">
+        <h2 class="section-title">Öffnungszeiten & Standort</h2>
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>Öffnungszeiten</h3>
+                <ul class="hours-list">
+                    <li><span>Montag</span> <span>Ruhetag</span></li>
+                    <li><span>Dienstag - Donnerstag</span> <span>17:00 - 22:00 Uhr</span></li>
+                    <li><span>Freitag - Samstag</span> <span>17:00 - 23:00 Uhr</span></li>
+                    <li><span>Sonntag</span> <span>12:00 - 22:00 Uhr</span></li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <h3>Standort & Lieferung</h3>
+                <p><strong>Pizzeria Bella Napoli</strong><br>Hauptstraße 42<br>10115 Berlin</p>
+                <br>
+                <p><strong>Liefergebiet:</strong> Wir liefern im Umkreis von 5 km (Mindestbestellwert 15,00 €).</p>
+                <div class="map-placeholder">
+                    Interaktive Karte (Standort Berlin Mitte)
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bewertungen -->
+    <section id="reviews">
+        <h2 class="section-title">Das sagen unsere Gäste</h2>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p>„Die beste Pizza, die ich außerhalb von Neapel je gegessen habe! Super Teig, tolle Zutaten und sehr netter Service.“</p>
+                <span class="author">- Maria S.</span>
+            </div>
+            <div class="review-card">
+                <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p>„Absoluter Geheimtipp. Die Pizza Salami Piccante hat genau den richtigen Schärfekick. Wir bestellen ab jetzt nur noch hier.“</p>
+                <span class="author">- Thomas K.</span>
+            </div>
+            <div class="review-card">
+                <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p>„Gemütliches Ambiente, toller Ofen und das Tiramisù ist ein Traum! Man fühlt sich sofort wie im Urlaub in Italien.“</p>
+                <span class="author">- Lisa M.</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="logo" style="color: white;">Pizzeria Bella Napoli</div>
+            <div class="social-links">
+                <a href="#instagram">Instagram</a>
+                <a href="#facebook">Facebook</a>
+                <a href="#tripadvisor">TripAdvisor</a>
+            </div>
+            <div class="legal-links">
+                <a href="#impressum">Impressum</a> | 
+                <a href="#datenschutz">Datenschutz</a>
+            </div>
+            <p>&copy; 2023 Pizzeria Bella Napoli. Alle Rechte vorbehalten.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobiles Menü ein-/ausblenden
+        const mobileMenuToggle = document.getElementById('mobile-menu');
+        const navList = document.getElementById('nav-list');
+
+        mobileMenuToggle.addEventListener('click', () => {
+            navList.classList.toggle('show');
+        });
+
+        // Menü-Tabs umschalten
+        function filterMenu(categoryId) {
+            const categories = document.querySelectorAll('.menu-category');
+            categories.forEach(cat => {
+                cat.classList.remove('active');
+            });
+
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            document.getElementById(categoryId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        // Navigation bei Klick auf Mobil-Geräten schließen
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                navList.classList.remove('show');
+            });
+        });
+    </script>
+</body>
+</html>
