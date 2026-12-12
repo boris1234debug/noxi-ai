@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mama mia Pizza</title>
+    <style>
+        :root {
+            --bg-color: #1a1a1a;
+            --card-bg: #262626;
+            --accent-color: #d32f2f;
+            --text-main: #ffffff;
+            --text-muted: #b0b0b0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        header {
+            max-height: 70vh;
+            padding: 4rem 2rem;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), var(--bg-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            background-color: var(--accent-color);
+            color: var(--text-main);
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        section {
+            margin-bottom: 3rem;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 0.5rem;
+        }
+
+        p {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .menu-list {
+            list-style: none;
+        }
+
+        .menu-item {
+            background-color: var(--card-bg);
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu-item span:first-child {
+            font-weight: bold;
+            color: var(--text-main);
+        }
+
+        .menu-item span:last-child {
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 600px) {
+            .info-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .info-card {
+            background-color: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 4px;
+        }
+
+        .info-card h3 {
+            margin-bottom: 0.75rem;
+            color: var(--text-main);
+        }
+
+        footer {
+            background-color: #111;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 4rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .footer-links {
+            margin-bottom: 1rem;
+        }
+
+        .footer-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin: 0 1rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .legal-section {
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            border-top: 1px solid #333;
+            padding-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Mama mia Pizza</h1>
+        <p class="tagline">Pizzeria</p>
+        <a href="#speisekarte" class="btn">Bestellen & Genießen</a>
+    </header>
+
+    <main>
+        <section>
+            <h2>Willkommen</h2>
+            <p>Herzlich willkommen bei Mama mia Pizza. Genießen Sie unsere frisch zubereiteten Pizzen in gemütlicher Atmosphäre.</p>
+        </section>
+
+        <section id="speisekarte">
+            <h2>Speisekarte</h2>
+            <ul class="menu-list">
+                <li class="menu-item">
+                    <span>Margherita</span>
+                    <span>8,50 Euro</span>
+                </li>
+                <li class="menu-item">
+                    <span>Salami</span>
+                    <span>9,50 Euro</span>
+                </li>
+                <li class="menu-item">
+                    <span>Funghi</span>
+                    <span>9,00 Euro</span>
+                </li>
+            </ul>
+        </section>
+
+        <div class="info-grid">
+            <section class="info-card">
+                <h3>Öffnungszeiten</h3>
+                <p>Mo-Fr: 11-22 Uhr</p>
+                <p>Sa-So: 12-23 Uhr</p>
+            </section>
+
+            <section class="info-card">
+                <h3>Kontakt & Adresse</h3>
+                <p>Adresse:<br>test 6767</p>
+                <p>E-Mail:<br>test@gmail.com</p>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-links">
+            <a href="#impressum">Impressum</a>
+            <a href="#datenschutz">Datenschutz</a>
+        </div>
+        <p>&copy; Mama mia Pizza</p>
+        
+        <div id="impressum" class="legal-section">
+            <p><strong>Impressum:</strong> Der Betreiber muss hier die vollständigen rechtlichen Angaben ergänzen.</p>
+        </div>
+        <div id="datenschutz" class="legal-section">
+            <p><strong>Datenschutz:</strong> Der Betreiber muss hier die Hinweise zum Datenschutz ergänzen.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
