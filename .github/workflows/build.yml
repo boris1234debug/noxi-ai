@@ -1,0 +1,30 @@
+name: Website bauen
+on:
+  workflow_dispatch:
+    inputs:
+      aufgabe:
+        description: "Welche Website soll gebaut werden?"
+        required: true
+permissions:
+  contents: write
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: KI-Agenten starten
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          AUFGABE: ${{ github.event.inputs.aufgabe }}
+        run: python agents.py "$AUFGABE"
+      - name: Ergebnis speichern
+        run: |
+          git config user.name "noxi-bot"
+          git config user.email "noxi-bot@users.noreply.github.com"
+          git add sites
+          git commit -m "Neue Website gebaut" || echo "Nichts zu speichern"
+          git push
